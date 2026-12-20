@@ -96,7 +96,49 @@ resource "aws_cloudwatch_dashboard" "laptop" {
           stat    = "Average"
           period  = 300
           metrics = [[var.metric_namespace, "DiskFreeGB", "Host", var.host_name]]
+        },
+      {
+        type   = "metric"
+        x      = 0
+        y      = 6
+        width  = 8
+        height = 6
+        properties = {
+          region  = "ap-southeast-1"
+          period  = 300
+          stat    = "Average"
+          title   = "Data Disk Used (GB)"
+          metrics = [["LaptopMonitor", "DataDiskUsedGB", "Host", var.host_name]]
         }
+      },
+      {
+        type   = "metric"
+        x      = 8
+        y      = 6
+        width  = 8
+        height = 6
+        properties = {
+          region  = "ap-southeast-1"
+          period  = 300
+          stat    = "Average"
+          title   = "CPU Used (%)"
+          metrics = [["LaptopMonitor", "CpuUsedPercent", "Host", var.host_name]]
+        }
+      },
+      {
+        type   = "metric"
+        x      = 16
+        y      = 6
+        width  = 8
+        height = 6
+        properties = {
+          region  = "ap-southeast-1"
+          period  = 300
+          stat    = "Average"
+          title   = "Memory Used (%)"
+          metrics = [["LaptopMonitor", "MemoryUsedPercent", "Host", var.host_name]]
+        }
+      }
       }
     ]
   })
