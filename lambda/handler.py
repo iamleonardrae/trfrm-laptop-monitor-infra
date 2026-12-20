@@ -7,7 +7,7 @@ sns = boto3.client("sns")
 
 SNS_TOPIC_ARN = os.environ["SNS_TOPIC_ARN"]
 THRESHOLD = float(os.environ.get("DISK_THRESHOLD_PCT", "85"))
-NAMESPACE = os.environ.get("METRIC_NAMESPACE", "Personal/LaptopMonitor")
+NAMESPACE = os.environ.get("METRIC_NAMESPACE", "LaptopMonitor")
 
 
 def _optional_float(payload: dict, key: str):
