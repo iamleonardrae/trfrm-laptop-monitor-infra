@@ -69,77 +69,77 @@ resource "aws_cloudwatch_dashboard" "laptop" {
   dashboard_name = "${var.project_name}-dashboard"
 
   dashboard_body = jsonencode({
-    widgets = [
-      {
-        type   = "metric"
-        x      = 0
-        y      = 0
-        width  = 12
-        height = 6
-        properties = {
-          title   = "Disk Used (%)"
-          region  = var.aws_region
-          stat    = "Average"
-          period  = 300
-          metrics = [[var.metric_namespace, "DiskUsedPercent", "Host", var.host_name]]
-        }
-      },
-      {
-        type   = "metric"
-        x      = 12
-        y      = 0
-        width  = 12
-        height = 6
-        properties = {
-          title   = "Disk Free (GB)"
-          region  = var.aws_region
-          stat    = "Average"
-          period  = 300
-          metrics = [[var.metric_namespace, "DiskFreeGB", "Host", var.host_name]]
+      widgets = [
+        {
+          type   = "metric"
+          x      = 0
+          y      = 0
+          width  = 12
+          height = 6
+          properties = {
+            title   = "Disk Used (%)"
+            region  = var.aws_region
+            stat    = "Average"
+            period  = 300
+            metrics = [[var.metric_namespace, "DiskUsedPercent", "Host", var.host_name]]
+          }
         },
-      {
-        type   = "metric"
-        x      = 0
-        y      = 6
-        width  = 8
-        height = 6
-        properties = {
-          region  = "ap-southeast-1"
-          period  = 300
-          stat    = "Average"
-          title   = "Data Disk Used (GB)"
-          metrics = [["LaptopMonitor", "DataDiskUsedGB", "Host", var.host_name]]
+        {
+          type   = "metric"
+          x      = 12
+          y      = 0
+          width  = 12
+          height = 6
+          properties = {
+            title   = "Disk Free (GB)"
+            region  = var.aws_region
+            stat    = "Average"
+            period  = 300
+            metrics = [[var.metric_namespace, "DiskFreeGB", "Host", var.host_name]]
+          }
+        },
+        {
+          type   = "metric"
+          x      = 0
+          y      = 6
+          width  = 8
+          height = 6
+          properties = {
+            region  = var.aws_region
+            period  = 300
+            stat    = "Average"
+            title   = "Data Disk Used (GB)"
+            metrics = [[var.metric_namespace, "DataDiskUsedGB", "Host", var.host_name]]
+          }
+        },
+        {
+          type   = "metric"
+          x      = 8
+          y      = 6
+          width  = 8
+          height = 6
+          properties = {
+            region  = var.aws_region
+            period  = 300
+            stat    = "Average"
+            title   = "CPU Used (%)"
+            metrics = [[var.metric_namespace, "CpuUsedPercent", "Host", var.host_name]]
+          }
+        },
+        {
+          type   = "metric"
+          x      = 16
+          y      = 6
+          width  = 8
+          height = 6
+          properties = {
+            region  = var.aws_region
+            period  = 300
+            stat    = "Average"
+            title   = "Memory Used (%)"
+            metrics = [[var.metric_namespace, "MemoryUsedPercent", "Host", var.host_name]]
+          }
         }
-      },
-      {
-        type   = "metric"
-        x      = 8
-        y      = 6
-        width  = 8
-        height = 6
-        properties = {
-          region  = "ap-southeast-1"
-          period  = 300
-          stat    = "Average"
-          title   = "CPU Used (%)"
-          metrics = [["LaptopMonitor", "CpuUsedPercent", "Host", var.host_name]]
-        }
-      },
-      {
-        type   = "metric"
-        x      = 16
-        y      = 6
-        width  = 8
-        height = 6
-        properties = {
-          region  = "ap-southeast-1"
-          period  = 300
-          stat    = "Average"
-          title   = "Memory Used (%)"
-          metrics = [["LaptopMonitor", "MemoryUsedPercent", "Host", var.host_name]]
-        }
-      }
-      }
-    ]
-  })
+      ]
+    })
 }
